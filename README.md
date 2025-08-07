@@ -1,1 +1,0 @@
-# velandiag_SO_02_CALCULADORA_IMC
