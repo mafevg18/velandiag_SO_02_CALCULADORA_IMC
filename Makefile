@@ -1,16 +1,28 @@
-all: main
+/*****************************************************************
+*               Pontificia Universidad Javeriana
+*       =======================*=========================
+*
+*Autor: María Fernanda Velandia
+*Materia: Sistemas Operativos
+*Docente: J. Corredor,PhD
+*Objetivo: Punteros en C con modularización
+*
+========================*=========================
+*
+* Descripción: Genera el ejecutable calculadora, y nos brinda una automatizador de compilación.
 
-CC = clang
-override CFLAGS += -g -Wno-everything -pthread -lm
+***********************************************/
 
-SRCS = $(shell find . -name '.ccls-cache' -type d -prune -o -type f -name '*.c' -print)
-HEADERS = $(shell find . -name '.ccls-cache' -type d -prune -o -type f -name '*.h' -print)
 
-main: $(SRCS) $(HEADERS)
-	$(CC) $(CFLAGS) $(SRCS) -o "$@"
+TARGET = calculadora
+SRC = velandiag_SO_02_main.c velandiag_SO_02_funciones.c
+CC = gcc
+CFLAGS = -Wall -std=c99
 
-main-debug: $(SRCS) $(HEADERS)
-	$(CC) $(CFLAGS) -O0 $(SRCS) -o "$@"
+all: $(TARGET)
+
+$(TARGET): $(SRC)
+	$(CC) $(CFLAGS) -o $(TARGET) $(SRC)
 
 clean:
-	rm -f main main-debug
+	rm -f $(TARGET)
